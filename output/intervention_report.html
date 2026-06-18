@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intervention Plan + A/B Test Design | Skill 1.2B-4</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            padding: 40px 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .header h1 { color: #1a1a2e; font-size: 1.8rem; margin-bottom: 10px; }
+        .header .subtitle { color: #666; }
+        
+        .stats-grid {
+            display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .stat-card {
+            background: #f8f9fa; padding: 15px 25px; border-radius: 12px;
+            text-align: center; min-width: 100px;
+        }
+        .stat-card .label { font-size: 0.75rem; color: #888; }
+        .stat-card .value { font-size: 1.5rem; font-weight: bold; }
+        
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .section h2 {
+            color: #1a1a2e;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #eee; vertical-align: top; }
+        th { background: #f8f9fa; font-weight: 600; color: #667eea; }
+        tr:hover td { background: #f5f5f5; }
+        
+        .priority-badge {
+            display: inline-block; padding: 3px 12px; border-radius: 20px;
+            font-size: 0.75rem; font-weight: 600;
+        }
+        .priority-P0 { background: #fee2e2; color: #991b1b; }
+        .priority-P1 { background: #fef3c7; color: #92400e; }
+        .priority-P2 { background: #d1fae5; color: #065f46; }
+        .priority-P3 { background: #e5e7eb; color: #4b5563; }
+        
+        details summary {
+            font-weight: 500;
+            color: #667eea;
+        }
+        details summary:hover {
+            color: #764ba2;
+        }
+        
+        .footer { text-align: center; padding: 20px; color: #aaa; font-size: 0.8rem; }
+        
+        @media (max-width: 768px) {
+            th, td { padding: 6px 8px; font-size: 0.75rem; }
+            .stat-card { padding: 10px 15px; min-width: 70px; }
+            .stat-card .value { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📋 Intervention Plan + A/B Test Framework</h1>
+        <div class="subtitle">Root cause diagnosis with actionable recommendations and validation design</div>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="label">Churned Users</div><div class="value">8,378</div></div>
+            <div class="stat-card"><div class="label">P0 (紧急)</div><div class="value">3</div></div>
+            <div class="stat-card"><div class="label">P1 (重要)</div><div class="value">1</div></div>
+            <div class="stat-card"><div class="label">P2 (观察)</div><div class="value">1</div></div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>📋 Intervention Plan</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Root Cause</th>
+                        <th>Users</th>
+                        <th>% of Churned</th>
+                        <th>Priority</th>
+                        <th>Recommended Action</th>
+                        <th>A/B Test Design</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+        <tr>
+            <td><strong>发现失败</strong></td>
+            <td>1,993</td>
+            <td>23.8%</td>
+            <td><span class="priority-badge priority-P0">P0</span></td>
+            <td style="font-size:0.9rem;">优化新用户引导流程，突出高级功能入口（文件上传、代码执行）</td>
+            <td>
+            <details>
+                <summary style="cursor:pointer;color:#667eea;font-size:0.85rem;">📋 A/B测试设计</summary>
+                <div style="padding:10px;background:#f8f9fa;border-radius:8px;margin-top:8px;font-size:0.85rem;">
+                    <p><strong>假设:</strong> 新的引导流程能提高 HVA 完成率</p>
+                    <p><strong>实验组:</strong> 用户看到新的引导流程（含高级功能演示）</p>
+                    <p><strong>对照组:</strong> 用户看到原有引导流程</p>
+                    <p><strong>主要指标:</strong> 7天内 HVA 完成率</p>
+                    <p><strong>护栏指标:</strong> 用户满意度（不下降）</p>
+                    <p><strong>实验时长:</strong> 14 天</p>
+                    <p><strong>样本量:</strong> 1565 用户/组</p>
+                </div>
+            </details>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>质量差</strong></td>
+            <td>855</td>
+            <td>10.2%</td>
+            <td><span class="priority-badge priority-P0">P0</span></td>
+            <td style="font-size:0.9rem;">改进模型首次回答质量，增加上下文理解，优化提示词工程</td>
+            <td>
+            <details>
+                <summary style="cursor:pointer;color:#667eea;font-size:0.85rem;">📋 A/B测试设计</summary>
+                <div style="padding:10px;background:#f8f9fa;border-radius:8px;margin-top:8px;font-size:0.85rem;">
+                    <p><strong>假设:</strong> 优化后的回答质量能降低重新生成率</p>
+                    <p><strong>实验组:</strong> 用户看到优化后的 AI 回答</p>
+                    <p><strong>对照组:</strong> 用户看到原有 AI 回答</p>
+                    <p><strong>主要指标:</strong> 重新生成率</p>
+                    <p><strong>护栏指标:</strong> 响应延迟（不增加）</p>
+                    <p><strong>实验时长:</strong> 14 天</p>
+                    <p><strong>样本量:</strong> 1565 用户/组</p>
+                </div>
+            </details>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>技术摩擦</strong></td>
+            <td>623</td>
+            <td>7.4%</td>
+            <td><span class="priority-badge priority-P0">P0</span></td>
+            <td style="font-size:0.9rem;">优化性能，减少响应延迟和错误率</td>
+            <td>
+            <details>
+                <summary style="cursor:pointer;color:#667eea;font-size:0.85rem;">📋 A/B测试设计</summary>
+                <div style="padding:10px;background:#f8f9fa;border-radius:8px;margin-top:8px;font-size:0.85rem;">
+                    <p><strong>假设:</strong> 性能优化能降低用户流失率</p>
+                    <p><strong>实验组:</strong> 用户使用优化后的版本（更低延迟）</p>
+                    <p><strong>对照组:</strong> 用户使用原有版本</p>
+                    <p><strong>主要指标:</strong> 7天留存率</p>
+                    <p><strong>护栏指标:</strong> 系统资源占用（不增加）</p>
+                    <p><strong>实验时长:</strong> 14 天</p>
+                    <p><strong>样本量:</strong> 1565 用户/组</p>
+                </div>
+            </details>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>价值不清晰</strong></td>
+            <td>761</td>
+            <td>9.1%</td>
+            <td><span class="priority-badge priority-P1">P1</span></td>
+            <td style="font-size:0.9rem;">推送成功案例，展示效率提升数据，个性化推荐使用场景</td>
+            <td>
+            <details>
+                <summary style="cursor:pointer;color:#667eea;font-size:0.85rem;">📋 A/B测试设计</summary>
+                <div style="padding:10px;background:#f8f9fa;border-radius:8px;margin-top:8px;font-size:0.85rem;">
+                    <p><strong>假设:</strong> 推送成功案例能提高用户活跃度</p>
+                    <p><strong>实验组:</strong> 用户收到个性化成功案例推送</p>
+                    <p><strong>对照组:</strong> 用户不收到推送</p>
+                    <p><strong>主要指标:</strong> 7天内会话数</p>
+                    <p><strong>护栏指标:</strong> 用户投诉数（不增加）</p>
+                    <p><strong>实验时长:</strong> 21 天</p>
+                    <p><strong>样本量:</strong> 1565 用户/组</p>
+                </div>
+            </details>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>外部原因</strong></td>
+            <td>4,146</td>
+            <td>49.5%</td>
+            <td><span class="priority-badge priority-P2">P2</span></td>
+            <td style="font-size:0.9rem;">用户调研，了解外部原因（换工作、用竞品等）</td>
+            <td><span style="color:#95a5a6;font-size:0.85rem;">无需A/B测试</span></td>
+        </tr>
+        
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>🧪 A/B Test Design Principles</h2>
+        <div style="background:#f8f9fa;padding:20px;border-radius:12px;">
+            <p style="margin-bottom:12px;"><strong>样本量计算（基于两比例 Z 检验）：</strong></p>
+            <p style="font-family:monospace;background:#fff;padding:12px;border-radius:8px;border:1px solid #eee;">
+                baseline_rate = 50% (对照组基准率)<br>
+                MDE = 10% (最小可检测效应)<br>
+                power = 80% (统计功效)<br>
+                alpha = 5% (显著性水平)<br>
+                <strong style="color:#667eea;">→ 每组需要 1565 用户</strong>
+            </p>
+            <p style="margin-top:12px;color:#888;font-size:0.85rem;">
+                ⚠️ 实际样本量需根据具体指标的 baseline 重新计算
+            </p>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>📊 Root Cause Distribution</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;">
+            
+        <div style="background:#f8f9fa;padding:15px;border-radius:12px;text-align:center;">
+            <div style="font-size:0.8rem;color:#888;">外部原因</div>
+            <div style="font-size:1.6rem;font-weight:bold;color:#1a1a2e;">4,146</div>
+            <div style="font-size:0.8rem;color:#888;">49.5%</div>
+        </div>
+        <div style="background:#f8f9fa;padding:15px;border-radius:12px;text-align:center;">
+            <div style="font-size:0.8rem;color:#888;">发现失败</div>
+            <div style="font-size:1.6rem;font-weight:bold;color:#1a1a2e;">1,993</div>
+            <div style="font-size:0.8rem;color:#888;">23.8%</div>
+        </div>
+        <div style="background:#f8f9fa;padding:15px;border-radius:12px;text-align:center;">
+            <div style="font-size:0.8rem;color:#888;">质量差</div>
+            <div style="font-size:1.6rem;font-weight:bold;color:#1a1a2e;">855</div>
+            <div style="font-size:0.8rem;color:#888;">10.2%</div>
+        </div>
+        <div style="background:#f8f9fa;padding:15px;border-radius:12px;text-align:center;">
+            <div style="font-size:0.8rem;color:#888;">价值不清晰</div>
+            <div style="font-size:1.6rem;font-weight:bold;color:#1a1a2e;">761</div>
+            <div style="font-size:0.8rem;color:#888;">9.1%</div>
+        </div>
+        <div style="background:#f8f9fa;padding:15px;border-radius:12px;text-align:center;">
+            <div style="font-size:0.8rem;color:#888;">技术摩擦</div>
+            <div style="font-size:1.6rem;font-weight:bold;color:#1a1a2e;">623</div>
+            <div style="font-size:0.8rem;color:#888;">7.4%</div>
+        </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Generated by Skill 1.2B-4: Root Cause Diagnosis + Intervention + A/B Test Framework</p>
+        <p>Priority: P0 (紧急) > P1 (重要) > P2 (观察) > P3 (正常)</p>
+    </div>
+</div>
+</body>
+</html>
